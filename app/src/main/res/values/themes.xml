@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.MyMusic" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/neon_purple_light</item>
+        <item name="colorOnPrimary">@color/text_primary</item>
+        <item name="colorPrimaryContainer">@color/neon_purple_primary</item>
+        <item name="colorOnPrimaryContainer">@color/text_primary</item>
+        <item name="colorSecondary">@color/neon_pink</item>
+        <item name="colorOnSecondary">@color/text_primary</item>
+
+        <item name="android:colorBackground">@color/bg_dark</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+
+        <item name="colorSurface">@color/bg_dark_elevated</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceVariant">@color/glass_white_10</item>
+
+        <item name="glassCardBackground">@color/glass_white_10</item>
+        <item name="glassCardStroke">@color/glass_white_20</item>
+        <item name="glassNavBackground">@color/glass_dark_70</item>
+        <item name="miniPlayerBackground">@color/glass_dark_90</item>
+        <item name="accentBlue">@color/neon_blue</item>
+        <item name="accentPink">@color/neon_pink</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+    </style>
+
+    <style name="Theme.MyMusic" parent="Base.Theme.MyMusic" />
+
+    <style name="Theme.MyMusic.Amoled" parent="Base.Theme.MyMusic">
+        <item name="android:colorBackground">@color/bg_amoled</item>
+        <item name="colorSurface">@color/bg_amoled_elevated</item>
+        <item name="glassCardBackground">#14FFFFFF</item>
+        <item name="glassCardStroke">#26FFFFFF</item>
+        <item name="glassNavBackground">#E605050A</item>
+        <item name="miniPlayerBackground">@color/glass_amoled_90</item>
+    </style>
+
+    <style name="Theme.MyMusic.Light" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/neon_purple_deep</item>
+        <item name="colorOnPrimary">@color/text_primary</item>
+        <item name="colorPrimaryContainer">@color/neon_purple_light</item>
+        <item name="colorOnPrimaryContainer">@color/text_primary</item>
+        <item name="colorSecondary">@color/neon_pink</item>
+        <item name="colorOnSecondary">@color/text_primary</item>
+
+        <item name="android:colorBackground">@color/bg_light</item>
+        <item name="colorOnBackground">@color/text_light_primary</item>
+
+        <item name="colorSurface">@color/bg_light_elevated</item>
+        <item name="colorOnSurface">@color/text_light_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_light_secondary</item>
+        <item name="colorSurfaceVariant">#140D0718</item>
+
+        <item name="glassCardBackground">@color/glass_light_card</item>
+        <item name="glassCardStroke">@color/glass_light_stroke</item>
+        <item name="glassNavBackground">@color/glass_light_nav</item>
+        <item name="miniPlayerBackground">@color/glass_light_nav</item>
+        <item name="accentBlue">#0284C7</item>
+        <item name="accentPink">@color/neon_pink</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+
+        <item name="android:textColorPrimary">@color/text_light_primary</item>
+        <item name="android:textColorSecondary">@color/text_light_secondary</item>
+    </style>
+</resources>

@@ -1,0 +1,33 @@
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+.gradle/
+local.properties
+
+# Android Build Outputs & Caches
+build/
+app/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Keystores & Signing Secrets
+*.jks
+*.keystore
+secrets.properties
+signing.properties
+
+# Android Profiling & Captures
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment and Secret files
+.env*
+!*.env.example

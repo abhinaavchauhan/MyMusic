@@ -1,0 +1,413 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.motion.widget.MotionLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_motion_layout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    app:layoutDescription="@xml/activity_main_scene"
+    tools:context=".MainActivity">
+
+    <!-- Main Navigation Fragment -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/nav_host_fragment"
+        android:layout_width="0dp"
+        android:layout_height="0dp" />
+
+    <!-- Bottom Navigation Bar (Glassmorphism) -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation"
+        android:layout_width="0dp"
+        android:layout_height="68dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_glass_bottom_nav"
+        app:elevation="12dp"
+        app:itemIconSize="22dp"
+        app:itemPaddingTop="10dp"
+        app:itemPaddingBottom="10dp"
+        app:itemIconTint="@color/bottom_nav_color"
+        app:itemTextColor="@color/bottom_nav_color"
+        app:itemActiveIndicatorStyle="@null"
+        app:itemRippleColor="?attr/glassCardStroke"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/bottom_nav_menu" />
+
+    <!-- Now Playing Container / Mini Player Background -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/now_playing_container"
+        android:layout_width="0dp"
+        android:layout_height="70dp"
+        android:clickable="true"
+        android:focusable="true"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="16dp"
+        app:cardBackgroundColor="?attr/miniPlayerBackground"
+        app:strokeWidth="1dp"
+        app:strokeColor="?attr/glassCardStroke">
+
+        <!-- Opaque base layer that hides underlying screens when expanded -->
+        <View
+            android:id="@+id/now_playing_opaque_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?android:attr/colorBackground"
+            android:alpha="0.0" />
+
+        <!-- Blurred album artwork backdrop -->
+        <ImageView
+            android:id="@+id/now_playing_blur_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:importantForAccessibility="no"
+            android:alpha="0.0" />
+
+        <!-- Dynamic ambient artwork glow overlay -->
+        <View
+            android:id="@+id/now_playing_ambient_bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:alpha="0.0" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Shared Album Art -->
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/album_art"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:elevation="18dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_music_note"
+        app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Large"
+        app:strokeColor="?attr/glassCardStroke"
+        app:strokeWidth="1dp" />
+
+    <!-- Mini Player Elements -->
+    <TextView
+        android:id="@+id/mini_song_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:elevation="18dp"
+        android:text="Not Playing"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:textColor="?attr/colorOnSurface"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/mini_song_artist"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:elevation="18dp"
+        android:text="Select a track to start"
+        android:textSize="12sp"
+        android:textColor="?android:attr/textColorSecondary"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <ImageButton
+        android:id="@+id/mini_play_pause_btn"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:elevation="18dp"
+        android:contentDescription="Play or Pause"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_play"
+        app:tint="?attr/colorOnSurface" />
+
+    <ImageButton
+        android:id="@+id/mini_next_btn"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:elevation="18dp"
+        android:contentDescription="Next Track"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_skip_next"
+        app:tint="?attr/colorOnSurface" />
+
+    <!-- Full Player Top Bar -->
+    <LinearLayout
+        android:id="@+id/now_playing_top_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:elevation="18dp"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp"
+        android:gravity="center_vertical"
+        android:alpha="0">
+
+        <ImageButton
+            android:id="@+id/btn_collapse"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:contentDescription="Collapse Player"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_expand_more"
+            app:tint="?attr/colorOnSurface" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NOW PLAYING"
+                android:letterSpacing="0.12"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="?android:attr/textColorSecondary" />
+
+            <TextView
+                android:id="@+id/txt_queue_position"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Offline Library"
+                android:textSize="12sp"
+                android:textColor="?attr/colorOnSurface"
+                android:maxLines="1"
+                android:ellipsize="end" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btn_equalizer"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:contentDescription="Equalizer"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_equalizer"
+            app:tint="?attr/colorOnSurface" />
+
+        <ImageButton
+            android:id="@+id/btn_share"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:contentDescription="Share Track"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_share"
+            app:tint="?attr/colorOnSurface" />
+    </LinearLayout>
+
+    <!-- Full Player Live Visualizer -->
+    <com.example.mymusic.views.AudioVisualizer
+        android:id="@+id/audio_visualizer"
+        android:layout_width="0dp"
+        android:layout_height="28dp"
+        android:elevation="18dp"
+        android:alpha="0" />
+
+    <!-- Full Player Metadata Row (Title, Artist, Favorite) -->
+    <TextView
+        android:id="@+id/full_song_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:elevation="18dp"
+        android:text="Not Playing"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="?attr/colorOnSurface"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:alpha="0" />
+
+    <TextView
+        android:id="@+id/full_song_artist"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:elevation="18dp"
+        android:text="Select a track to start"
+        android:textSize="15sp"
+        android:textColor="?android:attr/textColorSecondary"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:alpha="0" />
+
+    <ImageButton
+        android:id="@+id/btn_favorite"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:elevation="18dp"
+        android:contentDescription="Favorite"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_favorite_border"
+        android:alpha="0"
+        app:tint="?attr/colorOnSurface" />
+
+    <!-- Full Player Controls Container -->
+    <LinearLayout
+        android:id="@+id/now_playing_controls"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:elevation="18dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:alpha="0">
+
+        <com.example.mymusic.views.WaveformSeekBar
+            android:id="@+id/waveform_seekbar"
+            android:layout_width="match_parent"
+            android:layout_height="42dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="14dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/txt_elapsed_time"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="0:00"
+                android:textSize="12sp"
+                android:textColor="?android:attr/textColorSecondary" />
+
+            <TextView
+                android:id="@+id/txt_total_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0:00"
+                android:textSize="12sp"
+                android:textColor="?android:attr/textColorSecondary" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="20dp">
+
+            <ImageButton
+                android:id="@+id/btn_shuffle"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:contentDescription="Shuffle"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_shuffle"
+                app:tint="?attr/colorOnSurface" />
+
+            <ImageButton
+                android:id="@+id/btn_prev"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="12dp"
+                android:contentDescription="Previous Track"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_skip_previous"
+                app:tint="?attr/colorOnSurface" />
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_play_pause"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:contentDescription="Play or Pause"
+                android:src="@drawable/ic_play"
+                app:backgroundTint="@color/neon_purple_light"
+                app:tint="@color/text_primary"
+                app:elevation="8dp" />
+
+            <ImageButton
+                android:id="@+id/btn_next"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="12dp"
+                android:contentDescription="Next Track"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_skip_next"
+                app:tint="?attr/colorOnSurface" />
+
+            <ImageButton
+                android:id="@+id/btn_repeat"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:contentDescription="Repeat Mode"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_repeat"
+                app:tint="?attr/colorOnSurface" />
+        </LinearLayout>
+
+        <!-- Extra functional actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/btn_speed"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="1.0x"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:textColor="?android:attr/textColorSecondary"
+                android:background="?attr/selectableItemBackgroundBorderless" />
+
+            <ImageButton
+                android:id="@+id/btn_lyrics"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:contentDescription="Lyrics"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_lyrics"
+                app:tint="?android:attr/textColorSecondary" />
+
+            <ImageButton
+                android:id="@+id/btn_queue"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:contentDescription="Playback Queue"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_queue"
+                app:tint="?android:attr/textColorSecondary" />
+
+            <ImageButton
+                android:id="@+id/btn_add_to_playlist"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:contentDescription="Add to Playlist"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_playlist_add"
+                app:tint="?android:attr/textColorSecondary" />
+
+            <ImageButton
+                android:id="@+id/btn_timer"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:contentDescription="Sleep Timer"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_timer"
+                app:tint="?android:attr/textColorSecondary" />
+
+            <ImageButton
+                android:id="@+id/btn_info"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:contentDescription="Song Info"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_info"
+                app:tint="?android:attr/textColorSecondary" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.motion.widget.MotionLayout>

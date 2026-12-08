@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary & Accent Colors -->
+    <color name="neon_purple_primary">#8A2BE2</color>
+    <color name="neon_purple_light">#9C27FF</color>
+    <color name="neon_purple_deep">#6D1BB8</color>
+    <color name="neon_pink">#D946EF</color>
+    <color name="neon_blue">#00F0FF</color>
+
+    <!-- Dark Neon Background Colors -->
+    <color name="bg_dark">#0D0718</color>
+    <color name="bg_dark_elevated">#1A1028</color>
+    <color name="bg_amoled">#000000</color>
+    <color name="bg_amoled_elevated">#0C0A14</color>
+
+    <!-- Light Mode Colors -->
+    <color name="bg_light">#F5F3FC</color>
+    <color name="bg_light_elevated">#FFFFFF</color>
+    <color name="text_light_primary">#140E24</color>
+    <color name="text_light_secondary">#5E5875</color>
+    <color name="glass_light_card">#E6FFFFFF</color>
+    <color name="glass_light_stroke">#1A140E24</color>
+    <color name="glass_light_nav">#EEFFFFFF</color>
+
+    <!-- Glassmorphism Colors -->
+    <color name="glass_white_10">#1AFFFFFF</color>
+    <color name="glass_white_20">#33FFFFFF</color>
+    <color name="glass_white_50">#80FFFFFF</color>
+    <color name="glass_dark_70">#CC120A22</color>
+    <color name="glass_dark_90">#EE120A22</color>
+    <color name="glass_amoled_90">#F208080F</color>
+    <color name="glass_card">#1CFFFFFF</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#A6A2B8</color>
+
+    <!-- Gradients & Accents -->
+    <color name="gradient_start">@color/neon_purple_light</color>
+    <color name="gradient_end">@color/neon_pink</color>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+      Enforce strict HTTPS and disallow any unencrypted cleartext HTTP traffic.
+      As MyMusic is an offline-first player, this provides strong defense-in-depth
+      against accidental cleartext transmission from any embedded libraries.
+    -->
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>
