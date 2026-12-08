@@ -425,6 +425,8 @@ public class LibraryFragment extends Fragment {
 
     private void showRenamePlaylistDialog(PlaylistWithDetails playlist) {
         final EditText input = new EditText(requireContext());
+        input.setSingleLine(true);
+        input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(100)});
         input.setText(playlist.name);
         input.setSelection(input.getText().length());
         int pad = (int) (20 * getResources().getDisplayMetrics().density);

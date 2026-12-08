@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
-    <!-- Exclude temporary cached audio waveforms from device backups -->
-    <exclude domain="file" path="waveforms"/>
-    <include domain="database" path="."/>
-    <include domain="sharedpref" path="."/>
+    <!-- Only database and sharedpref are backed up; file and cache (including waveforms) are excluded by omission -->
+    <include domain="database" path="." />
+    <include domain="sharedpref" path="." />
 </full-backup-content>

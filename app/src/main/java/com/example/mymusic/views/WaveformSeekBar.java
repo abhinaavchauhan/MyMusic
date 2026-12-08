@@ -173,6 +173,13 @@ public class WaveformSeekBar extends View {
                 if (listener != null) listener.onProgressChanged(progress, true);
                 return true;
             case MotionEvent.ACTION_UP:
+                isDragging = false;
+                getParent().requestDisallowInterceptTouchEvent(false);
+                progress = newProgress;
+                invalidate();
+                if (listener != null) listener.onProgressChanged(progress, true);
+                performClick();
+                return true;
             case MotionEvent.ACTION_CANCEL:
                 isDragging = false;
                 getParent().requestDisallowInterceptTouchEvent(false);
@@ -182,5 +189,10 @@ public class WaveformSeekBar extends View {
                 return true;
         }
         return super.onTouchEvent(event);
+    }
+
+    @Override
+    public boolean performClick() {
+        return super.performClick();
     }
 }

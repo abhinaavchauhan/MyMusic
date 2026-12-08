@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup>
-        <!-- Exclude temporary cached audio waveforms from Google Cloud backup -->
-        <exclude domain="file" path="waveforms"/>
-        <include domain="database" path="."/>
-        <include domain="sharedpref" path="."/>
+        <!-- Only database and sharedpref are backed up; file and cache (including waveforms) are excluded by omission -->
+        <include domain="database" path="." />
+        <include domain="sharedpref" path="." />
     </cloud-backup>
     <device-transfer>
-        <exclude domain="file" path="waveforms"/>
-        <include domain="database" path="."/>
-        <include domain="sharedpref" path="."/>
+        <include domain="database" path="." />
+        <include domain="sharedpref" path="." />
     </device-transfer>
 </data-extraction-rules>

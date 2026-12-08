@@ -32,12 +32,16 @@ public class LyricsAdapter extends RecyclerView.Adapter<LyricsAdapter.ViewHolder
     }
 
     public void submitLines(List<LyricsParser.LyricLine> newLines) {
+        int oldSize = lines.size();
         lines.clear();
-        if (newLines != null) {
+        if (oldSize > 0) {
+            notifyItemRangeRemoved(0, oldSize);
+        }
+        if (newLines != null && !newLines.isEmpty()) {
             lines.addAll(newLines);
+            notifyItemRangeInserted(0, lines.size());
         }
         activeLineIndex = -1;
-        notifyDataSetChanged();
     }
 
     public void setActiveLineIndex(int index) {

@@ -28,6 +28,7 @@ public final class WaveformExtractor {
 
     public static final int DEFAULT_BAR_COUNT = 96;
     private static final ExecutorService extractorExecutor = Executors.newSingleThreadExecutor();
+    private static volatile long latestRequestedSongId = -1L;
 
     public interface Callback {
         void onWaveformReady(long songId, float[] bars);
@@ -40,6 +41,7 @@ public final class WaveformExtractor {
      * Asynchronously loads cached waveform bars or decodes the audio file on a background thread.
      */
     public static void extractAsync(Context context, long songId, String filePath, Callback callback) {
+        latestRequestedSongId = songId;
         Context appContext = context.getApplicationContext();
         extractorExecutor.execute(() -> {
             float[] cached = loadFromCache(appContext, songId);
@@ -47,10 +49,16 @@ public final class WaveformExtractor {
                 if (callback != null) callback.onWaveformReady(songId, cached);
                 return;
             }
+            // Skip expensive MediaCodec decode if user already switched to a newer track
+            if (latestRequestedSongId != songId) {
+                return;
+            }
             float[] extracted = extractFromAudioSource(appContext, songId, filePath, DEFAULT_BAR_COUNT);
             if (extracted != null) {
                 saveToCache(appContext, songId, extracted);
-                if (callback != null) callback.onWaveformReady(songId, extracted);
+                if (callback != null && latestRequestedSongId == songId) {
+                    callback.onWaveformReady(songId, extracted);
+                }
             }
         });
     }

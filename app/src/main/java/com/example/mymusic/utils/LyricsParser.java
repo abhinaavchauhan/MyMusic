@@ -235,6 +235,7 @@ public final class LyricsParser {
                     | ((header[7] & 0x7F) << 14)
                     | ((header[8] & 0x7F) << 7)
                     | (header[9] & 0x7F);
+            if (tagSize <= 0) return null;
             // Cap read size to 1 MB to protect memory
             int toRead = Math.min(tagSize, 1024 * 1024);
             byte[] tagData = new byte[toRead];

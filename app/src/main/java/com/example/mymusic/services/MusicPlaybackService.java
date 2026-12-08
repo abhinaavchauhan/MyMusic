@@ -1,8 +1,10 @@
 package com.example.mymusic.services;
 
 import android.content.Context;
+import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.Process;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -31,8 +33,12 @@ import com.example.mymusic.repositories.MusicRepository;
 import com.example.mymusic.utils.MediaItemMapper;
 import com.example.mymusic.utils.PreferenceManager;
 import com.example.mymusic.utils.SleepTimerManager;
+import com.google.common.util.concurrent.Futures;
+import com.google.common.util.concurrent.ListenableFuture;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Media3 foreground playback service handling MediaSession, audio focus, hardware effects,
@@ -208,13 +214,77 @@ public class MusicPlaybackService extends MediaSessionService {
                     }
                 }));
 
-        mediaSession = new MediaSession.Builder(this, player).build();
+        mediaSession = new MediaSession.Builder(this, player)
+                .setCallback(new MediaSession.Callback() {
+                    @NonNull
+                    @Override
+                    public MediaSession.ConnectionResult onConnect(
+                            @NonNull MediaSession session,
+                            @NonNull MediaSession.ControllerInfo controller) {
+                        if (!isAllowedController(controller)) {
+                            return MediaSession.ConnectionResult.reject();
+                        }
+                        return MediaSession.Callback.super.onConnect(session, controller);
+                    }
+
+                    @NonNull
+                    @Override
+                    public ListenableFuture<List<MediaItem>> onAddMediaItems(
+                            @NonNull MediaSession session,
+                            @NonNull MediaSession.ControllerInfo controller,
+                            @NonNull List<MediaItem> mediaItems) {
+                        if (!getPackageName().equals(controller.getPackageName())
+                                && controller.getUid() != Process.myUid()) {
+                            return Futures.immediateFuture(new ArrayList<>());
+                        }
+                        List<MediaItem> validated = new ArrayList<>(mediaItems.size());
+                        for (MediaItem item : mediaItems) {
+                            if (isSafeMediaItem(item)) {
+                                validated.add(item);
+                            }
+                        }
+                        return Futures.immediateFuture(validated);
+                    }
+                })
+                .build();
+    }
+
+    private boolean isAllowedController(@Nullable MediaSession.ControllerInfo controller) {
+        if (controller == null) return false;
+        return getPackageName().equals(controller.getPackageName())
+                || controller.getUid() == Process.myUid()
+                || controller.getUid() == Process.SYSTEM_UID
+                || controller.isTrusted();
+    }
+
+    private boolean isSafeMediaItem(@Nullable MediaItem item) {
+        if (item == null || item.localConfiguration == null) return false;
+        Uri uri = item.localConfiguration.uri;
+        String scheme = uri.getScheme();
+        if ("content".equals(scheme)) {
+            return true;
+        }
+        if ("file".equals(scheme)) {
+            String path = uri.getPath();
+            if (path == null || path.isEmpty()) return false;
+            try {
+                String canonical = new File(path).getCanonicalPath();
+                String dataDir = getApplicationInfo().dataDir;
+                if (dataDir != null && canonical.startsWith(new File(dataDir).getCanonicalPath())) {
+                    return false;
+                }
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+        return false;
     }
 
     @Nullable
     @Override
     public MediaSession onGetSession(@NonNull MediaSession.ControllerInfo controllerInfo) {
-        return mediaSession;
+        return isAllowedController(controllerInfo) ? mediaSession : null;
     }
 
     @Override

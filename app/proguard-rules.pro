@@ -1,10 +1,11 @@
 # Proguard and R8 optimization rules for MyMusic
 
-# Strip verbose and debug logs in release builds for privacy and binary cleanliness
+# Strip verbose, debug, and info logs in release builds for privacy and binary cleanliness
 -assumenosideeffects class android.util.Log {
     public static boolean isLoggable(java.lang.String, int);
     public static int v(...);
     public static int d(...);
+    public static int i(...);
 }
 
 # AndroidX Media3 (ExoPlayer & Session)

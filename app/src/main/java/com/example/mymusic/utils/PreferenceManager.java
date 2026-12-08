@@ -62,7 +62,8 @@ public class PreferenceManager {
     }
 
     public void setProfileName(String name) {
-        String sanitized = name == null || name.trim().isEmpty() ? "Music Lover" : name.trim();
+        String sanitized = com.example.mymusic.repositories.MusicRepository
+                .sanitizeInputString(name, 40, "Music Lover");
         prefs.edit().putString(KEY_PROFILE_NAME, sanitized).apply();
     }
 

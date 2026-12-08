@@ -206,6 +206,8 @@ public class SettingsFragment extends Fragment {
 
     private void showEditProfileDialog() {
         final EditText input = new EditText(requireContext());
+        input.setSingleLine(true);
+        input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(40)});
         input.setText(prefs.getProfileName());
         input.setSelection(input.getText().length());
         int pad = (int) (20 * getResources().getDisplayMetrics().density);

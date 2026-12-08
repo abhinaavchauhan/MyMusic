@@ -1,6 +1,7 @@
 package com.example.mymusic;
 
 import android.Manifest;
+import android.annotation.SuppressLint;
 import android.content.ComponentName;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
@@ -261,6 +262,7 @@ public class MainActivity extends AppCompatActivity implements PlaybackHost {
         outState.putIntegerArrayList(STATE_TAB_HISTORY, tabHistory);
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     private void setupPlayerUiControls() {
         float density = getResources().getDisplayMetrics().density;
         miniPlayerCornerRadiusPx = 20f * density;
@@ -1094,6 +1096,8 @@ public class MainActivity extends AppCompatActivity implements PlaybackHost {
     public void showCreatePlaylistDialog(@Nullable Long attachSongId) {
         final EditText input = new EditText(this);
         input.setHint("Playlist name");
+        input.setSingleLine(true);
+        input.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(100)});
         int pad = (int) (20 * getResources().getDisplayMetrics().density);
         input.setPadding(pad, pad / 2, pad, pad / 2);
 

@@ -25,11 +25,9 @@
     <!-- Glassmorphism Colors -->
     <color name="glass_white_10">#1AFFFFFF</color>
     <color name="glass_white_20">#33FFFFFF</color>
-    <color name="glass_white_50">#80FFFFFF</color>
     <color name="glass_dark_70">#CC120A22</color>
     <color name="glass_dark_90">#EE120A22</color>
     <color name="glass_amoled_90">#F208080F</color>
-    <color name="glass_card">#1CFFFFFF</color>
 
     <!-- Text Colors -->
     <color name="text_primary">#FFFFFF</color>
